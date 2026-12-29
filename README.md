@@ -90,46 +90,8 @@ DentalAI is a student learning project that makes dental-image concepts easier t
 
 ## Application workflow
 
-Follow the flow from left to right: Docker starts the services, a student submits an OPG image, and the app returns an interactive learning view.
+The graphic separates service startup from the student’s image-analysis and learning flow.
 
-```mermaid
-flowchart LR
-    subgraph START["🚀 Start the stack"]
-        direction TB
-        Compose["Docker Compose<br/>build and start"] --> Web["Next.js + React<br/>web app"]
-        Compose --> ML["Python FastAPI<br/>YOLO models"]
-        Compose --> DB[("MySQL<br/>database")]
-    end
-
-    subgraph LEARN["🦷 Student learning flow"]
-        direction LR
-        Student(["Dental student"]) --> Module["Choose a module<br/>Upload an OPG"]
-        Module --> API["Next.js API<br/>Validate and route"]
-        API --> Choice{"Analysis source"}
-        Choice -->|Custom model| ML
-        Choice -->|Gemini| Gemini["Google Gemini API"]
-        Choice -->|Demo or fallback| Mock["Mock analysis"]
-        ML --> Results["Landmarks<br/>or findings"]
-        Gemini --> Results
-        Mock --> Results
-        Results --> Practice["Interactive study<br/>Overlays · quiz · drawing · compare"]
-        Practice --> Save{"Save this case?"}
-        Save -->|Yes| Records["Records API<br/>Prisma"]
-        Records --> DB
-        Save -->|No| Continue(["Keep learning"])
-    end
-
-    classDef start fill:#172554,stroke:#60a5fa,color:#eff6ff,stroke-width:2px;
-    classDef student fill:#064e3b,stroke:#34d399,color:#ecfdf5,stroke-width:2px;
-    classDef route fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff,stroke-width:2px;
-    classDef model fill:#4c1d95,stroke:#c4b5fd,color:#faf5ff,stroke-width:2px;
-    classDef result fill:#134e4a,stroke:#5eead4,color:#f0fdfa,stroke-width:2px;
-    classDef store fill:#7c2d12,stroke:#fdba74,color:#fff7ed,stroke-width:2px;
-
-    class Compose,Web start;
-    class Student,Module,Practice,Continue student;
-    class API,Choice route;
-    class ML,Gemini,Mock model;
-    class Results result;
-    class DB,Records,Save store;
-```
+<p align="center">
+  <img src="docs/dentalai-workflow.svg" width="100%" alt="DentalAI workflow: Docker starts the web, model, and database services; an OPG upload goes through the Next.js API to an analysis source, then returns to student activities and optional case storage." />
+</p>
