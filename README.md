@@ -84,7 +84,7 @@ The Docker setup starts MySQL, the Python ML service, and the Next.js web applic
 
 ## Project goal
 
-DentalAI is a student learning project that makes dental-image concepts easier to explore through hands-on software. It is intended to support study, practice, and discussion in a learning environment. It is not designed to replace a dentist’s examination or professional judgment.
+DentalAI is a student learning project that makes dental-image concepts easier to explore through hands-on software. It is intended to support study, practice, and discussion in a learning environment.
 
 ---
 
