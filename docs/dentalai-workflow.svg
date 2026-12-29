@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">DentalAI application and learning workflow</title>
+  <desc id="desc">Docker Compose starts the Next.js web app, Python FastAPI and YOLO model service, and MySQL. A student uploads an OPG image, the Next.js API routes it to a configured analysis source, results return to interactive learning activities, and a saved case flows through Prisma to MySQL.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121b30"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#182d50"/>
+      <stop offset="0.55" stop-color="#172544"/>
+      <stop offset="1" stop-color="#251b45"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#26344b" stroke-width="1" opacity=".3"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#7185a5"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#fbbf24"/>
+    </marker>
+    <style>
+      text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+      .eyebrow{font-size:14px;font-weight:750;letter-spacing:2px;fill:#8fa3c1}
+      .title{font-size:36px;font-weight:760;letter-spacing:-.7px;fill:#f4f7fb}
+      .sub{font-size:17px;fill:#aab9ce}
+      .stage{font-size:15px;font-weight:800;letter-spacing:1.6px;fill:#90a2bd}
+      .nodeTitle{font-size:18px;font-weight:730;fill:#f5f8fc}
+      .nodeSub{font-size:14px;fill:#b4c1d3}
+      .tag{font-size:12px;font-weight:800;letter-spacing:1px}
+      .num{font-size:13px;font-weight:800;fill:#dbeafe}
+      .line{fill:none;stroke:#7185a5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+      .lineBlue{fill:none;stroke:#60a5fa;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowBlue)}
+      .lineMint{fill:none;stroke:#34d399;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowMint)}
+      .lineAmber{fill:none;stroke:#fbbf24;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowAmber)}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" rx="28" fill="url(#bg)"/>
+  <rect width="1600" height="1040" rx="28" fill="url(#grid)" opacity=".55"/>
+
+  <text x="64" y="58" class="eyebrow">DENTALAI  /  APPLICATION WORKFLOW</text>
+  <text x="64" y="108" class="title">From an OPG image to hands-on practice</text>
+  <text x="64" y="139" class="sub">How the app starts, analyzes a panoramic image, and turns results into student learning activities.</text>
+
+  <!-- Startup pipeline -->
+  <rect x="44" y="166" width="1512" height="184" rx="22" fill="#101a2c" stroke="#293a55" stroke-width="1.5"/>
+  <rect x="66" y="186" width="126" height="27" rx="13.5" fill="#1d2b45"/>
+  <text x="82" y="204" class="tag" fill="#a9bddb">01  STARTUP</text>
+
+  <rect x="74" y="226" width="294" height="88" rx="16" fill="url(#hero)" stroke="#4f6da0" stroke-width="1.5"/>
+  <circle cx="105" cy="270" r="19" fill="#273f68"/>
+  <path d="M97 269h16M105 261v16M94 278h22" stroke="#bfdbfe" stroke-width="2" stroke-linecap="round"/>
+  <text x="137" y="261" class="nodeTitle">Docker Compose</text>
+  <text x="137" y="286" class="nodeSub">docker compose up --build</text>
+
+  <path d="M368 270H408" class="lineBlue"/>
+  <path d="M408 230V310" fill="none" stroke="#42618e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M408 230H442M408 270H442M408 310H442" fill="none" stroke="#42618e" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <rect x="450" y="214" width="330" height="32" rx="11" fill="#142b48" stroke="#31649c"/>
+  <circle cx="470" cy="230" r="5" fill="#60a5fa"/>
+  <text x="486" y="235" class="nodeTitle" font-size="16">Web app</text>
+  <text x="756" y="235" class="nodeSub" text-anchor="end">Next.js + React</text>
+
+  <rect x="450" y="254" width="330" height="32" rx="11" fill="#102f34" stroke="#267a70"/>
+  <circle cx="470" cy="270" r="5" fill="#34d399"/>
+  <text x="486" y="275" class="nodeTitle" font-size="16">ML service</text>
+  <text x="756" y="275" class="nodeSub" text-anchor="end">Python + FastAPI + YOLO</text>
+
+  <rect x="450" y="294" width="330" height="32" rx="11" fill="#352818" stroke="#98713c"/>
+  <circle cx="470" cy="310" r="5" fill="#fbbf24"/>
+  <text x="486" y="315" class="nodeTitle" font-size="16">Database</text>
+  <text x="756" y="315" class="nodeSub" text-anchor="end">MySQL</text>
+
+  <rect x="820" y="214" width="692" height="112" rx="16" fill="#131e32" stroke="#2b3c58"/>
+  <text x="846" y="244" class="eyebrow">THE STACK WORKS TOGETHER</text>
+  <text x="846" y="274" class="nodeSub" font-size="15">The web app serves the student interface and API routes.</text>
+  <text x="846" y="298" class="nodeSub" font-size="15">The ML service runs image models; MySQL stores saved learning cases.</text>
+
+  <!-- Runtime panel -->
+  <rect x="44" y="374" width="1512" height="622" rx="22" fill="#101a2c" stroke="#293a55" stroke-width="1.5"/>
+  <rect x="66" y="394" width="206" height="27" rx="13.5" fill="#1d2b45"/>
+  <text x="82" y="412" class="tag" fill="#a9bddb">02  STUDENT WORKFLOW</text>
+
+  <!-- Main request path connectors -->
+  <path d="M260 499H316" class="line"/>
+  <path d="M548 499H604" class="line"/>
+  <path d="M858 499H910" class="line"/>
+
+  <!-- Student -->
+  <rect x="76" y="450" width="184" height="98" rx="17" fill="#10352f" stroke="#2f9c7a" stroke-width="1.5"/>
+  <circle cx="101" cy="474" r="13" fill="#17664f"/>
+  <text x="101" y="479" text-anchor="middle" class="num">01</text>
+  <text x="99" y="511" class="nodeTitle">Student</text>
+  <text x="99" y="532" class="nodeSub">Starts a study session</text>
+
+  <!-- Web app -->
+  <rect x="316" y="450" width="232" height="98" rx="17" fill="#142943" stroke="#3b78b8" stroke-width="1.5"/>
+  <circle cx="341" cy="474" r="13" fill="#204d7f"/>
+  <text x="341" y="479" text-anchor="middle" class="num">02</text>
+  <text x="339" y="511" class="nodeTitle">Learning module</text>
+  <text x="339" y="532" class="nodeSub">Choose a module + upload OPG</text>
+
+  <!-- API -->
+  <rect x="604" y="450" width="254" height="98" rx="17" fill="#182746" stroke="#5b83cf" stroke-width="1.5"/>
+  <circle cx="629" cy="474" r="13" fill="#34579a"/>
+  <text x="629" y="479" text-anchor="middle" class="num">03</text>
+  <text x="627" y="511" class="nodeTitle">Next.js API</text>
+  <text x="627" y="532" class="nodeSub">Validate image and route request</text>
+
+  <!-- Router -->
+  <rect x="910" y="450" width="228" height="98" rx="17" fill="#282044" stroke="#8b6ccc" stroke-width="1.5"/>
+  <circle cx="935" cy="474" r="13" fill="#59418a"/>
+  <text x="935" y="479" text-anchor="middle" class="num">04</text>
+  <text x="933" y="511" class="nodeTitle">Analysis path</text>
+  <text x="933" y="532" class="nodeSub">Depends on module + model</text>
+
+  <!-- Router to analysis paths -->
+  <path d="M1024 548V579H588V606" fill="none" stroke="#8b6ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M588 644V844" fill="none" stroke="#8b6ccc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M588 644H626" fill="none" stroke="#8b6ccc" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M588 744H626" fill="none" stroke="#8b6ccc" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M588 844H626" fill="none" stroke="#8b6ccc" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="608" y="588" width="104" height="22" rx="11" fill="#271f3d"/>
+  <text x="660" y="603" class="tag" text-anchor="middle" fill="#cfbdf7">CHOOSE ROUTE</text>
+
+  <!-- Analysis source cards -->
+  <rect x="626" y="610" width="258" height="68" rx="15" fill="#102f34" stroke="#2b8b7f" stroke-width="1.5"/>
+  <circle cx="650" cy="644" r="7" fill="#34d399"/>
+  <text x="670" y="640" class="nodeTitle" font-size="16">Custom model</text>
+  <text x="670" y="660" class="nodeSub">Python FastAPI + YOLO</text>
+
+  <rect x="626" y="710" width="258" height="68" rx="15" fill="#251d3e" stroke="#8265bd" stroke-width="1.5"/>
+  <circle cx="650" cy="744" r="7" fill="#c4b5fd"/>
+  <text x="670" y="740" class="nodeTitle" font-size="16">Gemini route</text>
+  <text x="670" y="760" class="nodeSub">Google Generative AI</text>
+
+  <rect x="626" y="810" width="258" height="68" rx="15" fill="#34281b" stroke="#a4773d" stroke-width="1.5"/>
+  <circle cx="650" cy="844" r="7" fill="#fbbf24"/>
+  <text x="670" y="840" class="nodeTitle" font-size="16">Mock route</text>
+  <text x="670" y="860" class="nodeSub">Demo or fallback results</text>
+
+  <!-- Backends to result -->
+  <path d="M884 644H934V744H966" class="lineMint"/>
+  <path d="M884 744H966" class="lineMint"/>
+  <path d="M884 844H934V744H966" class="lineMint"/>
+
+  <rect x="966" y="700" width="234" height="88" rx="17" fill="#103b3b" stroke="#35b9a7" stroke-width="1.5"/>
+  <circle cx="991" cy="724" r="13" fill="#176e66"/>
+  <text x="991" y="729" text-anchor="middle" class="num">05</text>
+  <text x="989" y="758" class="nodeTitle">Landmarks / findings</text>
+  <text x="989" y="778" class="nodeSub">Returned to the web app</text>
+
+  <!-- Result to workspace -->
+  <path d="M1200 744H1228V500H1250" class="lineMint"/>
+
+  <rect x="1250" y="450" width="258" height="112" rx="18" fill="#123a35" stroke="#39b990" stroke-width="1.6"/>
+  <circle cx="1277" cy="476" r="13" fill="#176b55"/>
+  <text x="1277" y="481" text-anchor="middle" class="num">06</text>
+  <text x="1275" y="513" class="nodeTitle">Student workspace</text>
+  <text x="1275" y="536" class="nodeSub">Explore overlays, quizzes, drawing,</text>
+  <text x="1275" y="554" class="nodeSub">comparisons, and case details</text>
+
+  <!-- Optional save pipeline -->
+  <path d="M1379 562V600" class="lineAmber"/>
+  <rect x="1250" y="600" width="258" height="58" rx="15" fill="#34281b" stroke="#a4773d" stroke-width="1.5"/>
+  <text x="1274" y="635" class="nodeTitle" font-size="16">Optional: save a case</text>
+
+  <path d="M1379 658V690" class="lineAmber"/>
+  <rect x="1250" y="690" width="258" height="68" rx="15" fill="#30261b" stroke="#98713c" stroke-width="1.5"/>
+  <text x="1274" y="719" class="nodeTitle" font-size="16">Records API + Prisma</text>
+  <text x="1274" y="741" class="nodeSub">Associates the case with the user</text>
+
+  <path d="M1379 758V790" class="lineAmber"/>
+  <rect x="1250" y="790" width="258" height="68" rx="15" fill="#3a2a17" stroke="#c58a32" stroke-width="1.5"/>
+  <circle cx="1277" cy="824" r="7" fill="#fbbf24"/>
+  <text x="1296" y="820" class="nodeTitle" font-size="16">MySQL case history</text>
+  <text x="1296" y="841" class="nodeSub">Saved for later review</text>
+
+  <!-- Footer note -->
+  <path d="M76 914H1508" stroke="#283750" stroke-width="1"/>
+  <circle cx="88" cy="950" r="5" fill="#60a5fa"/>
+  <text x="105" y="955" class="nodeSub">Analysis results depend on the selected module and configured model. Use them for learning and discussion.</text>
+  <text x="1508" y="955" text-anchor="end" class="eyebrow">LEARN  ·  PRACTICE  ·  REVIEW</text>
+</svg>
