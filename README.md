@@ -93,5 +93,5 @@ DentalAI is a student learning project that makes dental-image concepts easier t
 The graphic separates service startup from the student’s image-analysis and learning flow.
 
 <p align="center">
-  <img src="docs/dentalai-workflow.svg" width="100%" alt="DentalAI workflow: Docker starts the web, model, and database services; an OPG upload goes through the Next.js API to an analysis source, then returns to student activities and optional case storage." />
+  <img src="docs/dentalai-workflow.svg" width="100%" alt="DentalAI workflow: Docker starts the web, model, and database services; an OPG upload goes through the Next.js API to an analysis source, then returns to student activities including forensic age estimation and optional case storage." />
 </p>
