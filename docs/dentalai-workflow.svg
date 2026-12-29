@@ -47,7 +47,7 @@
   <rect width="1600" height="1040" rx="28" fill="url(#grid)" opacity=".55"/>
 
   <text x="64" y="58" class="eyebrow">DENTALAI  /  APPLICATION WORKFLOW</text>
-  <text x="64" y="108" class="title">From an OPG image to hands-on practice</text>
+  <text x="64" y="108" class="title">From an OPG image to learning and review</text>
   <text x="64" y="139" class="sub">How the app starts, analyzes a panoramic image, and turns results into student learning activities.</text>
 
   <!-- Startup pipeline -->
@@ -88,19 +88,19 @@
   <!-- Runtime panel -->
   <rect x="44" y="374" width="1512" height="622" rx="22" fill="#101a2c" stroke="#293a55" stroke-width="1.5"/>
   <rect x="66" y="394" width="206" height="27" rx="13.5" fill="#1d2b45"/>
-  <text x="82" y="412" class="tag" fill="#a9bddb">02  STUDENT WORKFLOW</text>
+  <text x="82" y="412" class="tag" fill="#a9bddb">02  USER WORKFLOW</text>
 
   <!-- Main request path connectors -->
   <path d="M260 499H316" class="line"/>
   <path d="M548 499H604" class="line"/>
   <path d="M858 499H910" class="line"/>
 
-  <!-- Student -->
+  <!-- Student / dentist -->
   <rect x="76" y="450" width="184" height="98" rx="17" fill="#10352f" stroke="#2f9c7a" stroke-width="1.5"/>
   <circle cx="101" cy="474" r="13" fill="#17664f"/>
   <text x="101" y="479" text-anchor="middle" class="num">01</text>
   <text x="99" y="511" class="nodeTitle">Student</text>
-  <text x="99" y="532" class="nodeSub">Starts a study session</text>
+  <text x="99" y="532" class="nodeSub">Studies or reviews an OPG</text>
 
   <!-- Web app -->
   <rect x="316" y="450" width="232" height="98" rx="17" fill="#142943" stroke="#3b78b8" stroke-width="1.5"/>
@@ -165,9 +165,9 @@
   <rect x="1250" y="450" width="258" height="112" rx="18" fill="#123a35" stroke="#39b990" stroke-width="1.6"/>
   <circle cx="1277" cy="476" r="13" fill="#176b55"/>
   <text x="1277" y="481" text-anchor="middle" class="num">06</text>
-  <text x="1275" y="513" class="nodeTitle">Student workspace</text>
+  <text x="1275" y="513" class="nodeTitle">Learning + diagnosis</text>
   <text x="1275" y="536" class="nodeSub">Explore overlays, quizzes, drawing,</text>
-  <text x="1275" y="554" class="nodeSub">Forensic age estimates · comparisons</text>
+  <text x="1275" y="554" class="nodeSub">Forensics: age estimation in progress</text>
 
   <!-- Optional save pipeline -->
   <path d="M1379 562V600" class="lineAmber"/>
@@ -188,6 +188,6 @@
   <!-- Footer note -->
   <path d="M76 914H1508" stroke="#283750" stroke-width="1"/>
   <circle cx="88" cy="950" r="5" fill="#60a5fa"/>
-  <text x="105" y="955" class="nodeSub">Analysis results depend on the selected module and configured model. Use them for learning and discussion.</text>
+  <text x="105" y="955" class="nodeSub">Landmark detection and diagnosis are implemented. Forensic age estimation is in progress. AI results need professional review.</text>
   <text x="1508" y="955" text-anchor="end" class="eyebrow">LEARN  ·  PRACTICE  ·  REVIEW</text>
 </svg>
