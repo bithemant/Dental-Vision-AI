@@ -90,28 +90,46 @@ DentalAI is a student learning project that makes dental-image concepts easier t
 
 ## Application workflow
 
-This diagram shows how Docker starts the app and how an OPG image moves through the learning workflow.
+Follow the flow from left to right: Docker starts the services, a student submits an OPG image, and the app returns an interactive learning view.
 
 ```mermaid
-flowchart TD
-    Compose["docker compose up -d --build"] --> Web["Next.js and React web app"]
-    Compose --> ML["Python FastAPI ML service with YOLO models"]
-    Compose --> DB["MySQL database"]
+flowchart LR
+    subgraph START["🚀 Start the stack"]
+        direction TB
+        Compose["Docker Compose<br/>build and start"] --> Web["Next.js + React<br/>web app"]
+        Compose --> ML["Python FastAPI<br/>YOLO models"]
+        Compose --> DB[("MySQL<br/>database")]
+    end
 
-    Student["Dental student"] --> Web
-    Web --> Upload["Choose a learning module and upload an OPG image"]
-    Upload --> API["Next.js API validates the image and routes the request"]
-    API --> Choice{"Analysis path"}
-    Choice -->|Custom model| ML
-    Choice -->|Gemini model| Gemini["Google Gemini API"]
-    Choice -->|Demo or fallback| Mock["Mock analysis"]
+    subgraph LEARN["🦷 Student learning flow"]
+        direction LR
+        Student(["Dental student"]) --> Module["Choose a module<br/>Upload an OPG"]
+        Module --> API["Next.js API<br/>Validate and route"]
+        API --> Choice{"Analysis source"}
+        Choice -->|Custom model| ML
+        Choice -->|Gemini| Gemini["Google Gemini API"]
+        Choice -->|Demo or fallback| Mock["Mock analysis"]
+        ML --> Results["Landmarks<br/>or findings"]
+        Gemini --> Results
+        Mock --> Results
+        Results --> Practice["Interactive study<br/>Overlays · quiz · drawing · compare"]
+        Practice --> Save{"Save this case?"}
+        Save -->|Yes| Records["Records API<br/>Prisma"]
+        Records --> DB
+        Save -->|No| Continue(["Keep learning"])
+    end
 
-    ML --> Results["Return landmarks or findings"]
-    Gemini --> Results
-    Mock --> Results
-    Results --> Learning["Explore overlays, quiz feedback, drawing practice, or comparisons"]
-    Learning --> Save{"Save the case?"}
-    Save -->|Yes| Records["Records API and Prisma"]
-    Records --> DB
-    Save -->|No| Learning
+    classDef start fill:#172554,stroke:#60a5fa,color:#eff6ff,stroke-width:2px;
+    classDef student fill:#064e3b,stroke:#34d399,color:#ecfdf5,stroke-width:2px;
+    classDef route fill:#1e3a8a,stroke:#93c5fd,color:#eff6ff,stroke-width:2px;
+    classDef model fill:#4c1d95,stroke:#c4b5fd,color:#faf5ff,stroke-width:2px;
+    classDef result fill:#134e4a,stroke:#5eead4,color:#f0fdfa,stroke-width:2px;
+    classDef store fill:#7c2d12,stroke:#fdba74,color:#fff7ed,stroke-width:2px;
+
+    class Compose,Web start;
+    class Student,Module,Practice,Continue student;
+    class API,Choice route;
+    class ML,Gemini,Mock model;
+    class Results result;
+    class DB,Records,Save store;
 ```
