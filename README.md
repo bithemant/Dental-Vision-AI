@@ -1,38 +1,44 @@
 # 🦷 DentalAI
 
-### A hands-on learning platform for dental students
+### Dental learning and AI-assisted OPG analysis
 
-DentalAI was made to help dental students study panoramic dental X-rays (OPGs) through interactive practice. Students can explore labeled anatomy, practice identifying structures, test their understanding, and review how AI-assisted tools display possible findings.
+DentalAI is being built for both **dental students** and **dentists**. Students can use interactive tools to learn anatomy and practice reading panoramic dental X-rays (OPGs). Dentists can review AI-assisted landmarks and diagnosis findings as part of image review.
 
-The project brings these activities together in one place: image exploration, quizzes, drawing exercises, tooth-chart study, and case comparison. Its purpose is education and practice, not making clinical decisions.
+**Current development status**
 
-> **For educational use:** AI-generated findings, age estimates, and reports are learning aids. They are not a diagnosis and do not replace assessment by a qualified dental professional.
+| Module | Status | Purpose |
+| --- | --- | --- |
+| Landmark detection | Implemented | Identify and display anatomical structures on OPG images. |
+| Diagnosis | Implemented | Present AI-assisted findings for dentist review. |
+| Forensic age estimation | In progress | Develop age-estimation tools based on dental development indicators. |
 
-## What students can learn and practice
+The wider platform includes quizzes, drawing practice, image comparison, an interactive tooth chart, and saved case history.
 
-| Learning area | What the application provides |
+> **Professional review:** AI findings are assistive outputs, not definitive diagnoses. Forensic age estimates are still under development and must not be treated as standalone forensic conclusions. A qualified dental or forensic professional should assess results in context.
+
+## What the platform supports
+
+| Audience / activity | What it provides |
 | --- | --- |
-| **Explore OPG anatomy** | View detected structures with labels, colored outlines, and adjustable overlays. |
-| **Practice landmark identification** | Take quizzes based on detected landmarks, with visual prompts and feedback. |
-| **Practice drawing** | Trace anatomical structures on an image and review feedback based on position and shape. |
-| **Study dental findings** | Explore example pathology findings and how they are grouped and displayed. |
-| **Learn forensic concepts** | Review dental development indicators used in educational age-estimation exercises. |
-| **Compare images** | Place two radiographs side by side and review differences in the displayed findings. |
-| **Study tooth anatomy** | Explore an interactive chart of the permanent teeth and example health states. |
-| **Review learning cases** | Browse saved cases and export reports or case information. |
+| **Dental students** | Explore OPG anatomy, practice landmark identification with quizzes and drawing exercises, and review feedback. |
+| **Dentists** | Review detected landmarks and AI-assisted diagnosis findings, with image overlays and case history. |
+| **Forensic age estimation** | A module in active development for exploring dental development indicators and age-estimation results. |
+| **Image comparison** | Review two radiographs side by side and compare displayed findings. |
+| **Tooth anatomy** | Explore an interactive chart of permanent teeth and example health states. |
+| **Case review** | Save cases and revisit or export case information. |
 
-## How the learning workflow works
+## How the workflow works
 
-1. Open a panoramic image in one of the learning modules.
-2. Explore the labels or overlays produced by the configured analysis tools.
-3. Practice with a quiz, drawing activity, or comparison view.
-4. Review the feedback and revisit the anatomy or case details.
+1. A student or dentist opens a learning or analysis module and selects an OPG image.
+2. The web app validates the image and routes it to the analysis method configured for that module.
+3. The app displays returned landmarks or findings for study or professional review.
+4. The user can continue learning or save the case for later review.
 
-The exact results depend on the image and the configured models. Treat them as examples to discuss and verify during learning.
+Results depend on the image and configured models. The forensic age-estimation module is currently being developed.
 
 ## Accounts and access
 
-Students can use the learning modules after signing in. New accounts may need approval before access is enabled. Moderator and super-admin screens support account review, model selection, and feature access settings.
+Users sign in to access available modules. New accounts may require approval. Moderator and super-admin screens support account review, model selection, and feature access settings.
 
 ## Run locally with Docker
 
@@ -73,25 +79,19 @@ To stop the containers, run:
 docker compose down
 ```
 
-The Docker setup starts MySQL, the Python ML service, and the Next.js web application. Database migrations run at startup when `RUN_DB_MIGRATIONS=true`.
+Docker Compose starts the Next.js web application, Python ML service, and MySQL database. Database migrations run at startup when `RUN_DB_MIGRATIONS=true`.
 
 ## Technology
 
 - **Web application:** Next.js and React
-- **ML service:** Python
+- **ML service:** Python and FastAPI
 - **Database:** MySQL
 - **Local deployment:** Docker Compose
 
-## Project goal
-
-DentalAI is a student learning project that makes dental-image concepts easier to explore through hands-on software. It is intended to support study, practice, and discussion in a learning environment.
-
----
-
 ## Application workflow
 
-The graphic separates service startup from the student’s image-analysis and learning flow.
+This diagram separates service startup from the user’s image-analysis, learning, and review flow.
 
 <p align="center">
-  <img src="docs/dentalai-workflow.svg" width="100%" alt="DentalAI workflow: Docker starts the web, model, and database services; an OPG upload goes through the Next.js API to an analysis source, then returns to student activities including forensic age estimation and optional case storage." />
+  <img src="docs/dentalai-workflow.svg" width="100%" alt="DentalAI workflow for students and dentists: Docker starts the web, model, and database services; an OPG upload is routed to an analysis source and returned for learning or dentist review. Landmark detection and diagnosis are implemented; forensic age estimation is in progress." />
 </p>
