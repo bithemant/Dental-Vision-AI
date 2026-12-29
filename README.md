@@ -1,6 +1,8 @@
-# 🦷 DentalAI — AI-Powered Dental Radiograph Analysis System
+# 🦷 DentalAI — Dental Student Learning Platform
 
-DentalAI is an advanced, AI-powered dental imaging and diagnostics assistant designed to support dental professionals, forensic practitioners, and students. By analyzing panoramic radiographs, the system automates anatomical structure identification, flags pathological conditions, estimates patient age using forensic parameters, and offers interactive student training tools.
+DentalAI is an interactive learning platform for dental students built around panoramic dental radiographs (OPGs). It combines AI-assisted landmark visualization with guided practice, quizzes, drawing exercises, tooth-chart exploration, and case-comparison tools so students can study dental anatomy and diagnostic concepts through hands-on activities.
+
+> **For educational use:** AI-generated findings and reports are learning aids and do not replace assessment by a qualified dental professional.
 
 ---
 
