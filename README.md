@@ -85,3 +85,33 @@ The Docker setup starts MySQL, the Python ML service, and the Next.js web applic
 ## Project goal
 
 DentalAI is a student learning project that makes dental-image concepts easier to explore through hands-on software. It is intended to support study, practice, and discussion in a learning environment. It is not designed to replace a dentist’s examination or professional judgment.
+
+---
+
+## Application workflow
+
+This diagram shows how Docker starts the app and how an OPG image moves through the learning workflow.
+
+```mermaid
+flowchart TD
+    Compose["docker compose up -d --build"] --> Web["Next.js and React web app"]
+    Compose --> ML["Python FastAPI ML service with YOLO models"]
+    Compose --> DB["MySQL database"]
+
+    Student["Dental student"] --> Web
+    Web --> Upload["Choose a learning module and upload an OPG image"]
+    Upload --> API["Next.js API validates the image and routes the request"]
+    API --> Choice{"Analysis path"}
+    Choice -->|Custom model| ML
+    Choice -->|Gemini model| Gemini["Google Gemini API"]
+    Choice -->|Demo or fallback| Mock["Mock analysis"]
+
+    ML --> Results["Return landmarks or findings"]
+    Gemini --> Results
+    Mock --> Results
+    Results --> Learning["Explore overlays, quiz feedback, drawing practice, or comparisons"]
+    Learning --> Save{"Save the case?"}
+    Save -->|Yes| Records["Records API and Prisma"]
+    Records --> DB
+    Save -->|No| Learning
+```
